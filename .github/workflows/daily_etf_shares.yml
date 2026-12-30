@@ -1,0 +1,43 @@
+name: Daily ETF Shares Snapshot
+
+on:
+  schedule:
+    # 北京时间工作日 08:15（UTC 00:15）
+    - cron: '15 0 * * 1-5'
+    # 北京时间工作日 09:00（UTC 01:00）兜底补抓
+    - cron: '0 1 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir openpyxl
+
+      - name: Fetch SSE & SZSE ETF shares
+        run: python scripts/fetch_cloud_shares.py
+
+      - name: Commit and push archive updates
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore: update ETF shares snapshot ($(TZ=Asia/Shanghai date +%F))"
+            git push
+          else
+            echo "No new archive changes to commit."
+          fi
