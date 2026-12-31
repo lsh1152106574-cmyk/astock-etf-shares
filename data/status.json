@@ -1,10 +1,10 @@
 {
-  "last_run_bj": "2026-12-30 17:35:24",
-  "latest_sse": "2026-12-29",
-  "latest_szse": "2026-12-29",
-  "sse_rows": 955,
-  "szse_rows": 787,
-  "szse_date_fetched": "2026-12-29",
+  "last_run_bj": "2026-12-31 14:09:48",
+  "latest_sse": "2026-12-30",
+  "latest_szse": "2026-12-30",
+  "sse_rows": 956,
+  "szse_rows": 789,
+  "szse_date_fetched": "2026-12-30",
   "szse_status": "ok",
   "sse_errors": [],
   "sse_written_any": true
